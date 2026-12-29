@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    image: demfast-web
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: 3000
+    init: true
+    restart: unless-stopped
