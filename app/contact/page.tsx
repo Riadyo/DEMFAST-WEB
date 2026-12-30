@@ -1,7 +1,16 @@
+
 import type { Metadata } from "next";
+import { Render, type Data } from "@puckeditor/core";
+
 import ContactForm from "@/components/ContactForm";
-import PageHead from "@/components/PageHead";
-import { company, isFormula } from "@/lib/content";
+import ContactInfo, {
+  type ContactInfoProps,
+} from "@/components/ContactInfo";
+
+import { puckConfig } from "@/lib/puck/contact";
+import { contactData } from "@/lib/puck/contact";
+import { getPublishedPage } from "@/lib/puck/get-published-page";
+import { company, isFormula, type FormulaId } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact et devis gratuit",
@@ -9,7 +18,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const query = encodeURIComponent("Lotissement Charbonnier, Saïd Hamdine, Bir Mourad Raïs");
+export const dynamic = "force-dynamic";
+
+type PublicContactSectionProps = ContactInfoProps & {
+  id: string;
+};
 
 export default async function Contact({
   searchParams,
@@ -18,45 +31,45 @@ export default async function Contact({
 }) {
   const { formule } = await searchParams;
 
-  return (
-    <>
-      <PageHead
-        title="Demandez votre devis gratuit"
-        photo="/images/album/029.jpg"
-        alt="Véhicule DEMFAST garé dans une rue"
-      >
-        Décrivez votre déménagement et laissez-nous un numéro pour vous répondre.
-      </PageHead>
+  const selectedFormula: FormulaId | "" = isFormula(formule)
+    ? formule
+    : "";
 
-      <section className="section wrap contact">
-        <ContactForm key={String(formule)} formule={isFormula(formule) ? formule : ""} />
-        <aside className="contact__info">
-          <h2>Nous joindre directement</h2>
-          <p className="contact__phone"><a href={company.phoneHref}>{company.phone}</a></p>
-          <p>Disponible 7 j / 7</p>
-          <p><a href={`mailto:${company.email}`}>{company.email}</a></p>
-          <address>
-            {company.street}
-            <br />
-            {company.city}
-          </address>
-          <iframe
-            title="Plan d’accès à DEMFAST"
-            src={`https://www.google.com/maps?q=${query}&hl=fr&z=15&output=embed`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-          <p>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${query}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ouvrir dans Google Maps
-            </a>
-          </p>
-        </aside>
-      </section>
-    </>
+  const pageData = await getPublishedPage(
+    "contact",
+    contactData
+  );
+
+  const publicContactConfig = {
+    ...puckConfig,
+    components: {
+      ...puckConfig.components,
+      ContactSectionBlock: {
+        ...puckConfig.components.ContactSectionBlock,
+
+        render: ({
+          id,
+          ...infoProps
+        }: PublicContactSectionProps) => (
+          <section className="section wrap contact">
+            <ContactForm
+              key={`${id}-${selectedFormula}`}
+              formule={selectedFormula}
+            />
+            <ContactInfo
+              key={`${id}-info`}
+              {...infoProps}
+            />
+          </section>
+        ),
+      },
+    },
+  } satisfies typeof puckConfig;
+
+  return (
+    <Render
+      config={publicContactConfig}
+      data={pageData as Data}
+    />
   );
 }
