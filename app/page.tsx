@@ -5,14 +5,17 @@ import { Render, type Data } from "@puckeditor/core";
 import { createClient } from "@/lib/supabase/server";
 import { initialData } from "@/lib/puck/config";
 import { puckConfig } from "@/lib/puck/contact";
-
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
-  },
-};
+import {
+  createPageMetadata,
+  getPageSeo,
+} from "@/lib/puck/get-page-seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("accueil");
+  return createPageMetadata(seo, "/");
+}
 
 export default async function Home() {
   const supabase = await createClient();

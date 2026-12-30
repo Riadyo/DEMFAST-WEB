@@ -1,19 +1,21 @@
 
 import type { Metadata } from "next";
-import { Render, type Data } from "@puckeditor/core";
+import { Render } from "@puckeditor/core";
 
 import { puckConfig } from "@/lib/puck/contact";
 import { formulesData } from "@/lib/puck/formules";
 import { getPublishedPage } from "@/lib/puck/get-published-page";
-
-export const metadata: Metadata = {
-  title: "Nos formules de déménagement",
-  description:
-    "Rouge, bleu ou blanche : comparez les trois formules DEMFAST et choisissez ce que vous nous confiez. Devis gratuit.",
-  alternates: { canonical: "/formules" },
-};
+import {
+  createPageMetadata,
+  getPageSeo,
+} from "@/lib/puck/get-page-seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("formules");
+  return createPageMetadata(seo, "/formules");
+}
 
 export default async function Formules() {
   const pageData = await getPublishedPage(
