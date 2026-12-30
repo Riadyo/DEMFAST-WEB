@@ -3,6 +3,7 @@ import type { Config } from "@puckeditor/core";
 import Image from "next/image";
 
 import Hero from "@/components/Hero";
+import PageHead from "@/components/PageHead";
 import Album, { type AlbumPhoto } from "@/components/Album";
 import Attestation from "@/components/Attestation";
 import CallBand from "@/components/CallBand";
@@ -23,6 +24,11 @@ type ClientLogoItem = {
   h: number;
 };
 
+type StrengthItem = {
+  term: string;
+  text: string;
+};
+
 type Components = {
   HeroBlock: {
     title: string;
@@ -31,6 +37,12 @@ type Components = {
     imageAlt: string;
     quoteLabel: string;
     phoneLabel: string;
+  };
+  PageHeadBlock: {
+    title: string;
+    description: string;
+    photo: string;
+    alt: string;
   };
   FormulaMoverBlock: {
     heading: string;
@@ -70,7 +82,13 @@ type Components = {
     heading: string;
     items: ClientLogoItem[];
   };
+  StrengthsBlock: {
+    heading: string;
+    items: StrengthItem[];
+  };
   GalleryBlock: {
+    heading: string;
+    intro: string;
     photos: AlbumPhoto[];
   };
   TestimonialBlock: {
@@ -102,6 +120,21 @@ const clientLogoItems: ClientLogoItem[] = clients.map((client) => ({
   w: client.w,
   h: client.h,
 }));
+
+const aboutStrengths: StrengthItem[] = [
+  {
+    term: "Disponibilité",
+    text: "Nous sommes joignables et à votre service 7 jours sur 7.",
+  },
+  {
+    term: "Qualité",
+    text: "Une équipe expérimentée, avec un savoir-faire acquis en Europe.",
+  },
+  {
+    term: "Garantie",
+    text: "Le confort et la sécurité de vos biens, tout au long du déménagement.",
+  },
+];
 
 const rougeFormula = formulas.find((f) => f.id === "rouge")!;
 const bleuFormula = formulas.find((f) => f.id === "bleu")!;
@@ -136,6 +169,31 @@ export const puckConfig: Config<Components> = {
           imageAlt={imageAlt}
           quoteLabel={quoteLabel}
           phoneLabel={phoneLabel}
+        />
+      ),
+    },
+
+    PageHeadBlock: {
+      label: "En-tête de page intérieure",
+      fields: {
+        title: { type: "text", label: "Titre de la page" },
+        description: { type: "textarea", label: "Description" },
+        photo: { type: "text", label: "Chemin de la photo" },
+        alt: { type: "text", label: "Description de la photo" },
+      },
+      defaultProps: {
+        title: "À propos de DEMFAST",
+        description:
+          "Découvrez notre entreprise, notre expérience et notre savoir-faire.",
+        photo: "/images/album/019.jpg",
+        alt: "Camion de déménagement DEMFAST",
+      },
+      render: ({ title, description, photo, alt }) => (
+        <PageHead
+          title={title}
+          description={description}
+          photo={photo}
+          alt={alt}
         />
       ),
     },
@@ -368,28 +426,53 @@ export const puckConfig: Config<Components> = {
       ),
     },
 
+    StrengthsBlock: {
+      label: "Points forts",
+      fields: {
+        heading: { type: "text", label: "Titre accessible de la section" },
+        items: {
+          type: "array",
+          label: "Points forts",
+          arrayFields: {
+            term: { type: "text", label: "Titre du point fort" },
+            text: { type: "textarea", label: "Description" },
+          },
+          defaultItemProps: {
+            term: "Nouveau point fort",
+            text: "Décrivez ce point fort.",
+          },
+          getItemSummary: (item) => item.term || "Nouveau point fort",
+        },
+      },
+      defaultProps: {
+        heading: "Nos points forts",
+        items: aboutStrengths,
+      },
+      render: ({ heading, items }) => (
+        <section className="section wrap">
+          <h2 className="sr-only">{heading}</h2>
+          <dl className="strengths">
+            {items.map((item, index) => (
+              <div key={`${item.term}-${index}`}>
+                <dt>{item.term}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ),
+    },
+
     TestimonialBlock: {
       label: "Témoignage client",
       fields: {
         quote: { type: "textarea", label: "Témoignage" },
         author: { type: "text", label: "Nom du client" },
         role: { type: "text", label: "Fonction et date" },
-        attestationSrc: {
-          type: "text",
-          label: "Chemin du document",
-        },
-        attestationAlt: {
-          type: "text",
-          label: "Description du document",
-        },
-        previewLabel: {
-          type: "text",
-          label: "Texte du lien pour agrandir",
-        },
-        dialogLabel: {
-          type: "text",
-          label: "Titre accessible du document",
-        },
+        attestationSrc: { type: "text", label: "Chemin du document" },
+        attestationAlt: { type: "text", label: "Description du document" },
+        previewLabel: { type: "text", label: "Texte du lien pour agrandir" },
+        dialogLabel: { type: "text", label: "Titre accessible du document" },
       },
       defaultProps: {
         quote:
@@ -420,7 +503,7 @@ export const puckConfig: Config<Components> = {
               dialogLabel={dialogLabel}
             />
             <blockquote>
-              <p>« {quote} »</p>
+              <p>« {quote} »</p>
             </blockquote>
             <figcaption>
               <strong>{author}</strong>
@@ -434,6 +517,8 @@ export const puckConfig: Config<Components> = {
     GalleryBlock: {
       label: "Galerie photos",
       fields: {
+        heading: { type: "text", label: "Titre de la section" },
+        intro: { type: "textarea", label: "Introduction" },
         photos: {
           type: "array",
           label: "Photographies",
@@ -449,9 +534,21 @@ export const puckConfig: Config<Components> = {
         },
       },
       defaultProps: {
+        heading: "Notre dépôt, nos véhicules, notre matériel",
+        intro: "Touchez une photo pour l’agrandir.",
         photos: galleryPhotos,
       },
-      render: ({ photos }) => <Album photos={photos} />,
+      render: ({ heading, intro, photos }) => (
+        <section className="section section--tint">
+          <div className="wrap">
+            <div className="intro">
+              <h2>{heading}</h2>
+              <p>{intro}</p>
+            </div>
+            <Album photos={photos} />
+          </div>
+        </section>
+      ),
     },
   },
 };
@@ -540,6 +637,8 @@ export const initialData = {
       type: "GalleryBlock",
       props: {
         id: "gallery-1",
+        heading: "Notre dépôt, nos véhicules, notre matériel",
+        intro: "Touchez une photo pour l’agrandir.",
         photos: galleryPhotos,
       },
     },
@@ -555,6 +654,51 @@ export const initialData = {
       type: "CallBandBlock",
       props: {
         id: "callband-1",
+        title: "Parlons de votre déménagement",
+        description:
+          "Devis et conseils gratuits, avec une prise en charge totale de vos biens et mobiliers.",
+        quoteLabel: "Demander un devis gratuit",
+        phoneLabel: "Appeler le 0560 93 43 43",
+      },
+    },
+  ],
+};
+
+export const aboutData = {
+  root: {},
+  content: [
+    {
+      type: "PageHeadBlock",
+      props: {
+        id: "about-head",
+        title: "Le déménagement est notre métier",
+        description:
+          "Nous mettons à votre disposition nos compétences et notre expérience pour étudier, planifier et réaliser tout projet de déménagement jusqu’à son terme. Nous menons à bonne fin toute opération que vous choisissez de nous confier.",
+        photo: "/images/album/009.jpg",
+        alt: "Entrée du dépôt DEMFAST, portes ouvertes",
+      },
+    },
+    {
+      type: "StrengthsBlock",
+      props: {
+        id: "about-strengths",
+        heading: "Nos points forts",
+        items: aboutStrengths,
+      },
+    },
+    {
+      type: "GalleryBlock",
+      props: {
+        id: "about-gallery",
+        heading: "Notre dépôt, nos véhicules, notre matériel",
+        intro: "Touchez une photo pour l’agrandir.",
+        photos: galleryPhotos,
+      },
+    },
+    {
+      type: "CallBandBlock",
+      props: {
+        id: "about-callband",
         title: "Parlons de votre déménagement",
         description:
           "Devis et conseils gratuits, avec une prise en charge totale de vos biens et mobiliers.",
