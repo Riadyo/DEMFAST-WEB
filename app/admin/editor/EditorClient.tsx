@@ -9,7 +9,8 @@ import "@puckeditor/core/puck.css";
 import { createClient } from "@/lib/supabase/client";
 import { aboutData, initialData } from "@/lib/puck/config";
 import { formulesData } from "@/lib/puck/formules";
-import { contactData, puckConfig } from "@/lib/puck/contact";
+import { contactData } from "@/lib/puck/contact";
+import { adminPuckConfig } from "@/lib/puck/admin-config";
 
 import {
   PAGE_SEO_DEFAULTS,
@@ -670,7 +671,7 @@ export default function EditorClient() {
         ) : (
           <Puck
             key={currentPage}
-            config={puckConfig}
+            config={adminPuckConfig}
             data={pageData[currentPage]}
             headerTitle={`DEMFAST CMS — ${activePage.label}`}
             headerPath={activePage.path}
