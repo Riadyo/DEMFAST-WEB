@@ -27,6 +27,7 @@ async function getCustomPage(slug: string) {
     .eq("slug", slug)
     .eq("status", "published")
     .eq("is_system", false)
+    .not("published_at", "is", null)
     .maybeSingle();
 
   if (error) {

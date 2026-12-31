@@ -7,14 +7,13 @@ import ContactInfo, {
   type ContactInfoProps,
 } from "@/components/ContactInfo";
 
-import { puckConfig, contactData } from "@/lib/puck/contact";
+import { puckConfig } from "@/lib/puck/contact";
 import { getPublishedPage } from "@/lib/puck/get-published-page";
 import {
   createPageMetadata,
   getPageSeo,
 } from "@/lib/puck/get-page-seo";
 import {
-  company,
   isFormula,
   type FormulaId,
 } from "@/lib/content";
@@ -41,10 +40,7 @@ export default async function Contact({
     ? formule
     : "";
 
-  const pageData = await getPublishedPage(
-    "contact",
-    contactData
-  );
+  const pageData = await getPublishedPage("contact");
 
   const publicContactConfig = {
     ...puckConfig,

@@ -1,8 +1,7 @@
 
 import type { Metadata } from "next";
-import { Render, type Data } from "@puckeditor/core";
+import { Render } from "@puckeditor/core";
 
-import { aboutData } from "@/lib/puck/config";
 import { puckConfig } from "@/lib/puck/contact";
 import { getPublishedPage } from "@/lib/puck/get-published-page";
 import {
@@ -18,10 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function About() {
-  const pageData = await getPublishedPage(
-    "a-propos",
-    aboutData as Data
-  );
+  const pageData = await getPublishedPage("a-propos");
 
   return <Render config={puckConfig} data={pageData} />;
 }

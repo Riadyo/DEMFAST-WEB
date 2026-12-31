@@ -1,3 +1,4 @@
+
 export const company = {
   name: "DEMFAST",
   url: "https://www.demfast-dz.com",
@@ -5,8 +6,8 @@ export const company = {
   phoneIntl: "(+213) 0560 93 43 43",
   phoneHref: "tel:+213560934343",
   email: "commercial@demfast-dz.com",
-  street: "N°163, lotissement Charbonnier",
-  city: "Saïd Hamdine, Alger",
+  street: "N° 191 Bis, lot Bois des Cars 2",
+  city: "Dely Ibrahim, Alger",
   facebook: "https://www.facebook.com/demfast.dz/",
 };
 
@@ -82,7 +83,7 @@ export const services = [
   },
   {
     title: "Transfert administratif et industriel",
-    text: "Un déménagement d’entreprise exige une préparation minutieuse. Nous sommes présents à toutes les étapes : planification, transfert et installation.",
+    text: "Un déménagement d’entreprise exige une préparation minutieuse. Nous sommes présents à toutes les étapes : planification, transfert et installation.",
     image: "/images/services/entreprises.jpg",
     alt: "Bureau dont le mobilier est emballé avant un transfert",
   },
@@ -114,7 +115,7 @@ export const album = [
   { id: "009", caption: "L’entrée de notre dépôt" },
   { id: "003", caption: "Outillage, ventouses et sangles" },
   { id: "015", caption: "Stock de cartons" },
-  { id: "023", caption: "Intérieur du camion : couvertures et sangles" },
+  { id: "023", caption: "Intérieur du camion : couvertures et sangles" },
   { id: "016", caption: "Caisses de protection en bois" },
   { id: "012", caption: "Diables et plateaux roulants" },
   { id: "011", caption: "Cartons et films de protection" },

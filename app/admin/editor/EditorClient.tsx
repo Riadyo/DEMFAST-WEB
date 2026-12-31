@@ -204,7 +204,7 @@ export default function EditorClient() {
     }));
   }
 
-  // Save Puck content.
+  // Save and publish one of the four original system pages.
   async function publishPage(data: Data) {
     const pageToSave = currentPage;
     const pageLabel =
@@ -214,7 +214,7 @@ export default function EditorClient() {
     updatePageData(data);
     setIsSaving(true);
     setStorageIsError(false);
-    setStorageMessage("Enregistrement du contenu...");
+    setStorageMessage("Enregistrement et publication du contenu...");
 
     try {
       const supabase = createClient();
@@ -226,13 +226,19 @@ export default function EditorClient() {
         throw new Error("Session invalide. Veuillez vous reconnecter.");
       }
 
+      const now = new Date().toISOString();
+
       const { error } = await supabase
         .from("cms_pages")
         .upsert(
           {
             slug: pageToSave,
+            title: pageLabel,
             data,
-            updated_at: new Date().toISOString(),
+            status: "published",
+            is_system: true,
+            published_at: now,
+            updated_at: now,
             updated_by: userData.user.id,
           },
           {
@@ -243,7 +249,7 @@ export default function EditorClient() {
       if (error) throw error;
 
       setStorageMessage(
-        `La page « ${pageLabel} » a été enregistrée dans Supabase.`
+        `La page « ${pageLabel} » a été enregistrée et publiée.`
       );
     } catch (error) {
       console.error("CMS save error:", error);

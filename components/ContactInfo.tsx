@@ -21,7 +21,7 @@ export default function ContactInfo({
   email = company.email,
   street = company.street,
   city = company.city,
-  mapQuery = "Lotissement Charbonnier, Saïd Hamdine, Bir Mourad Raïs",
+  mapQuery = "N° 191 Bis, lot Bois des Cars 2, Dely Ibrahim, Alger",
   mapLinkLabel = "Ouvrir dans Google Maps",
 }: ContactInfoProps = {}) {
   const query = encodeURIComponent(mapQuery);
@@ -47,7 +47,7 @@ export default function ContactInfo({
       </address>
 
       <iframe
-        title="Plan d’accès à DEMFAST"
+        title="Plan dâ€™accÃ¨s Ã  DEMFAST"
         src={`https://www.google.com/maps?q=${query}&hl=fr&z=15&output=embed`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"

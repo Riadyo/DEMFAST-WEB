@@ -15,19 +15,19 @@ const contactSectionBlock = {
   fields: {
     heading: {
       type: "text" as const,
-      label: "Titre des coordonnées",
+      label: "Titre des coordonnÃ©es",
     },
     phone: {
       type: "text" as const,
-      label: "Téléphone",
+      label: "TÃ©lÃ©phone",
     },
     phoneHref: {
       type: "text" as const,
-      label: "Lien téléphonique",
+      label: "Lien tÃ©lÃ©phonique",
     },
     availability: {
       type: "text" as const,
-      label: "Disponibilité",
+      label: "DisponibilitÃ©",
     },
     email: {
       type: "text" as const,
@@ -58,7 +58,7 @@ const contactSectionBlock = {
     email: company.email,
     street: company.street,
     city: company.city,
-    mapQuery: "Lotissement Charbonnier, Saïd Hamdine, Bir Mourad Raïs",
+    mapQuery: "N° 191 Bis, lot Bois des Cars 2, Dely Ibrahim, Alger",
     mapLinkLabel: "Ouvrir dans Google Maps",
   },
   render: ({ id, ...infoProps }: ContactSectionBlockProps) => (
@@ -86,9 +86,9 @@ export const contactData: Data = {
         id: "contact-head",
         title: "Demandez votre devis gratuit",
         description:
-          "Décrivez votre déménagement et laissez-nous un numéro pour vous répondre.",
+          "DÃ©crivez votre dÃ©mÃ©nagement et laissez-nous un numÃ©ro pour vous rÃ©pondre.",
         photo: "/images/album/029.jpg",
-        alt: "Véhicule DEMFAST garé dans une rue",
+        alt: "VÃ©hicule DEMFAST garÃ© dans une rue",
       },
     },
     {
@@ -102,7 +102,7 @@ export const contactData: Data = {
         email: company.email,
         street: company.street,
         city: company.city,
-        mapQuery: "Lotissement Charbonnier, Saïd Hamdine, Bir Mourad Raïs",
+        mapQuery: "N° 191 Bis, lot Bois des Cars 2, Dely Ibrahim, Alger",
         mapLinkLabel: "Ouvrir dans Google Maps",
       },
     },
